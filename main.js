@@ -15,25 +15,25 @@ const LOG_PREFIX = "obsidian-tray",
   LOG_TRAY_ICON = "creating tray icon",
   LOG_REGISTER_HOTKEY = "registering hotkey",
   LOG_UNREGISTER_HOTKEY = "unregistering hotkey",
-  ACTION_QUICK_NOTE = "Quick Note",
-  ACTION_SHOW = "Show Vault",
-  ACTION_HIDE = "Hide Vault",
-  ACTION_RELAUNCH = "Relaunch Obsidian",
-  ACTION_CLOSE = "Close Vault",
+  ACTION_QUICK_NOTE = "快速笔记",
+  ACTION_SHOW = "显示仓库",
+  ACTION_HIDE = "隐藏仓库",
+  ACTION_RELAUNCH = "重新启动 Obsidian",
+  ACTION_CLOSE = "关闭仓库",
   DEFAULT_DATE_FORMAT = "YYYY-MM-DD",
   ACCELERATOR_FORMAT = `
-    This hotkey is registered globally and will be detected even if Obsidian does
-    not have keyboard focus. Format:
+    此快捷键已全局注册，即使 Obsidian 没有键盘焦点也会生效。格式：
     <a href="https://www.electronjs.org/docs/latest/tutorial/keyboard-shortcuts#accelerators" target="_blank" rel="noopener">
-    Electron accelerator</a>
+    Electron 加速键</a>
   `,
   MOMENT_FORMAT = `
-    Format:
+    格式：
     <a href="https://momentjs.com/docs/#/displaying/format/" target="_blank" rel="noopener">
-    Moment.js format string</a>
+    Moment.js 格式字符串</a>
   `,
   // 16x16 base64 obsidian icon: generated from obsidian.asar/icon.png
-  OBSIDIAN_BASE64_ICON = `data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHZSURBVDhPlZKxTxRBFMa/XZcF7nIG7mjxjoRCwomJxgsFdhaASqzQxFDzB1AQKgstLGxIiBQGJBpiCCGx8h+wgYaGgAWNd0dyHofeEYVwt/PmOTMZV9aDIL/s5pvZvPfN9yaL/+HR3eXcypta0m4juFbP5GHuXc9IbunDFc9db/G81/ZzhDMN7g8td47mll4R5BfHwZN4LOaA+fHa259PbUmIYzWkt3e2NZNo3/V9v1vvU6kkstk+tLW3ItUVr/m+c3N8MlkwxYqmBFcbwUQQCNOcyVzDwEAWjuPi5DhAMV/tKOYPX5hCyz8Gz1zX5SmWjBvZfmTSaRBJkGAIoxJHv+pVW2yIGNxOJ8bUVNcFEWLxuG1ia6JercTbttwQTeDwPS0kCMXiXtgk/jQrFUw7ptYSMWApF40yo/ytjHq98fdk3ayVE+cn2CxMb6ruz9qAJKFUKoWza1VJSi/n0+ffgYHdWW2gHuxXymg0gjCB0sjpmiaDnkL3RzDyzLqBUKns2ztQqUR0fk2TwSrGSf1eczqF5vsPZRCQSSAFLk6gqctgQRkc6TWRQLV2YMYQki9OoNkqzFQ9r+WOGuW5CrJbOzyAlPKr6MSGLbkcDwbf35oY/jRkt6cAfgNwowruAMz9AgAAAABJRU5ErkJggg==`,
+  OBSIDIAN_BASE64_ICON = `data:image/png;base64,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`,
+  LEGACY_OBSIDIAN_BASE64_ICON = `data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHZSURBVDhPlZKxTxRBFMa/XZcF7nIG7mjxjoRCwomJxgsFdhaASqzQxFDzB1AQKgstLGxIiBQGJBpiCCGx8h+wgYaGgAWNd0dyHofeEYVwt/PmOTMZV9aDIL/s5pvZvPfN9yaL/+HR3eXcypta0m4juFbP5GHuXc9IbunDFc9db/G81/ZzhDMN7g8td47mll4R5BfHwZN4LOaA+fHa259PbUmIYzWkt3e2NZNo3/V9v1vvU6kkstk+tLW3ItUVr/m+c3N8MlkwxYqmBFcbwUQQCNOcyVzDwEAWjuPi5DhAMV/tKOYPX5hCyz8Gz1zX5SmWjBvZfmTSaRBJkGAIoxJHv+pVW2yIGNxOJ8bUVNcFEWLxuG1ia6JercTbttwQTeDwPS0kCMXiXtgk/jQrFUw7ptYSMWApF40yo/ytjHq98fdk3ayVE+cn2CxMb6ruz9qAJKFUKoWza1VJSi/n0+ffgYHdWW2gHuxXymg0gjCB0sjpmiaDnkL3RzDyzLqBUKns2ztQqUR0fk2TwSrGSf1eczqF5vsPZRCQSSAFLk6gqctgQRkc6TWRQLV2YMYQki9OoNkqzFQ9r+WOGuW5CrJbOzyAlPKr6MSGLbkcDwbf35oY/jRkt6cAfgNwowruAMz9AgAAAABJRU5ErkJggg==`,
   log = (message) => console.log(`${LOG_PREFIX}: ${message}`);
 
 let tray, plugin;
@@ -248,10 +248,10 @@ const registerHotkeys = () => {
   };
 
 const OPTIONS = [
-  "Window management",
+  "窗口管理",
   {
     key: "launchOnStartup",
-    desc: "Open Obsidian automatically whenever you log into your computer.",
+    desc: "每次登录电脑时，自动启动 Obsidian。",
     type: "toggle",
     default: false,
     onChange: setLaunchOnStartup,
@@ -259,9 +259,8 @@ const OPTIONS = [
   {
     key: "hideOnLaunch",
     desc: `
-      Minimises Obsidian automatically whenever the app is launched. If the
-      "Run in background" option is enabled, windows will be hidden to the system
-      tray/menubar instead of minimised to the taskbar/dock.
+      每次启动 Obsidian 时自动将其最小化。如果启用了“在后台运行”，窗口会
+      隐藏到系统托盘/菜单栏，而不是最小化到任务栏/程序坞。
     `,
     type: "toggle",
     default: false,
@@ -269,8 +268,8 @@ const OPTIONS = [
   {
     key: "runInBackground",
     desc: `
-      Hides the app and continues to run it in the background instead of quitting
-      it when pressing the window close button or toggle focus hotkey.
+      按下窗口关闭按钮或切换窗口焦点的快捷键时，隐藏应用并让它在后台继续
+      运行，而不是退出应用。
     `,
     type: "toggle",
     default: false,
@@ -283,8 +282,8 @@ const OPTIONS = [
   {
     key: "hideTaskbarIcon",
     desc: `
-      Hides the window's icon from from the dock/taskbar. Enabling the tray icon first
-      is recommended if using this option. This may not work on Linux-based OSes.
+      从任务栏/程序坞隐藏窗口图标。使用此选项前，建议先启用托盘图标。
+      此选项在部分 Linux 系统上可能无效。
     `,
     type: "toggle",
     default: false,
@@ -296,9 +295,8 @@ const OPTIONS = [
   {
     key: "createTrayIcon",
     desc: `
-      Adds an icon to your system tray/menubar to bring hidden Obsidian windows
-      back into focus on click or force a full quit/relaunch of the app through
-      the right-click menu.
+      在系统托盘/菜单栏中添加一个图标，点击它可让隐藏的 Obsidian 窗口重新
+      显示，也可通过右键菜单完全退出或重新启动应用。
     `,
     type: "toggle",
     default: true,
@@ -307,8 +305,9 @@ const OPTIONS = [
   {
     key: "trayIconImage",
     desc: `
-      Set the image used by the tray/menubar icon. Recommended size: 16x16
-      <br>Preview: <img data-preview style="height: 16px; vertical-align: bottom;">
+      设置托盘/菜单栏图标所使用的图片。默认使用内置的 64×64 像素透明 PNG；
+      也可从内置图标包中选择其他尺寸（16×16 至 512×512），点击图片按钮上传。
+      <br>预览：<img data-preview style="height: 16px; vertical-align: bottom;">
     `,
     type: "image",
     default: OBSIDIAN_BASE64_ICON,
@@ -317,9 +316,9 @@ const OPTIONS = [
   {
     key: "trayIconTooltip",
     desc: `
-      Set a title to identify the tray/menubar icon by. The
-      <code>{{vault}}</code> placeholder will be replaced by the vault name.
-      <br>Preview: <b class="u-pop" data-preview></b>
+      设置用于标识托盘/菜单栏图标的标题。
+      <code>{{vault}}</code> 占位符会被替换为仓库名称。
+      <br>预览：<b class="u-pop" data-preview></b>
     `,
     type: "text",
     default: "{{vault}} | Obsidian",
@@ -334,18 +333,18 @@ const OPTIONS = [
     onBeforeChange: unregisterHotkeys,
     onChange: registerHotkeys,
   },
-  "Quick notes",
+  "快速笔记",
   {
     key: "quickNoteLocation",
-    desc: "New quick notes will be placed in this folder.",
+    desc: "新建的快速笔记将保存在此文件夹中。",
     type: "text",
-    placeholder: "Example: notes/quick",
+    placeholder: "示例：notes/quick",
   },
   {
     key: "quickNoteDateFormat",
     desc: `
-      New quick notes will use a filename of this pattern. ${MOMENT_FORMAT}
-      <br>Preview: <b class="u-pop" data-preview></b>
+      新建的快速笔记将使用符合以下格式的文件名。${MOMENT_FORMAT}
+      <br>预览：<b class="u-pop" data-preview></b>
     `,
     type: "moment",
     default: DEFAULT_DATE_FORMAT,
@@ -359,6 +358,20 @@ const OPTIONS = [
     onChange: registerHotkeys,
   },
 ];
+
+const OPTION_LABELS = {
+  launchOnStartup: "登录时启动",
+  hideOnLaunch: "启动时隐藏",
+  runInBackground: "在后台运行",
+  hideTaskbarIcon: "隐藏任务栏图标",
+  createTrayIcon: "创建托盘图标",
+  trayIconImage: "托盘图标图片",
+  trayIconTooltip: "托盘图标提示文字",
+  toggleWindowFocusHotkey: "切换窗口焦点快捷键",
+  quickNoteLocation: "快速笔记保存位置",
+  quickNoteDateFormat: "快速笔记日期格式",
+  quickNoteHotkey: "快速笔记快捷键",
+};
 
 const keyToLabel = (key) =>
     key[0].toUpperCase() +
@@ -381,8 +394,8 @@ class SettingsTab extends obsidian.PluginSettingTab {
         setting.setName(opt);
         setting.setHeading();
       } else {
-        if (opt.default) opt.placeholder ??= `Example: ${opt.default}`;
-        setting.setName(keyToLabel(opt.key));
+        if (opt.default) opt.placeholder ??= `示例：${opt.default}`;
+        setting.setName(OPTION_LABELS[opt.key] ?? keyToLabel(opt.key));
         setting.setDesc(htmlToFragment(opt.desc));
         const onChange = async (value) => {
           await opt.onBeforeChange?.();
@@ -487,6 +500,12 @@ class TrayPlugin extends obsidian.Plugin {
   async loadSettings() {
     const DEFAULT_SETTINGS = OPTIONS.map((opt) => ({ [opt.key]: opt.default }));
     this.settings = Object.assign(...DEFAULT_SETTINGS, await this.loadData());
+    // Upgrade the tiny upstream default to the bundled 64×64 icon for existing
+    // installs, without touching icons that the user deliberately chose.
+    if (this.settings.trayIconImage === LEGACY_OBSIDIAN_BASE64_ICON) {
+      this.settings.trayIconImage = OBSIDIAN_BASE64_ICON;
+      await this.saveSettings();
+    }
   }
   async saveSettings() {
     await this.saveData(this.settings);

@@ -1,0 +1,7 @@
+# Local Obsidian plugin state and editor/OS clutter
+data.json
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

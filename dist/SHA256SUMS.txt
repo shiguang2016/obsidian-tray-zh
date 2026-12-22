@@ -1,0 +1,2 @@
+42ecdc177909e28affe21dcbc2923ea2c33c5483f8e2ddfe115c1818b4be3c38  obsidian-tray-zh-v0.3.5.zip
+d3fddb6366960d71296ff6b7a2d4a16ade3049209e586f240b2caea3119965aa  obsidian-tray-icons.zip

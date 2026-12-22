@@ -1,3 +1,12 @@
+> **简体中文简单汉化版 · 内置托盘图标包**
+>
+> 本仓库基于上游 [dragonwocky/obsidian-tray](https://github.com/dragonwocky/obsidian-tray) v0.3.5
+> （提交 `ac353bb5a6e59fea9339befcf1c89fe0d4d97920`），**版本号保持 `0.3.5` 不变**。
+> 这里只做了**简单汉化**：翻译常用设置、托盘菜单、命令和说明，没有逐句翻译代码注释或日志。
+> 插件默认使用内置的 **64×64 高清透明图标**，并附带包含 **15 种尺寸（16×16–512×512）** 的
+> 托盘图标包；图标包同时收录在仓库、独立图标包压缩包和插件发布包中。
+> 这是个人维护的非官方汉化版，详细说明请见 [简体中文 README](README.zh-CN.md)。
+
 <img alt="" src="tray.png" align="right"  height="128px">
 
 **Tray** is an [Obsidian](https://obsidian.md/) plugin that can be used to launch the app

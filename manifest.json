@@ -1,9 +1,9 @@
 {
   "id": "tray",
-  "name": "Tray",
+  "name": "托盘",
   "author": "dragonwocky",
   "authorUrl": "https://dragonwocky.me/",
-  "description": "Run Obsidian from the system tray for customisable window management & global quick notes",
+  "description": "通过系统托盘运行 Obsidian，自定义窗口管理，并随时使用全局快速笔记；内置高清托盘图标包（简单汉化版）",
   "version": "0.3.5",
   "isDesktopOnly": true,
   "minAppVersion": "1.0.0"
